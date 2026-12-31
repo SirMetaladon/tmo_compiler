@@ -1,0 +1,2 @@
+# tmo_compiler
+ A Python utility for calculating valid arragements and assembling Garry's Mod TMO Railroad modules. 
