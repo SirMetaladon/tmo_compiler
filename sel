@@ -1,0 +1,216 @@
+FoundList.append([14,7,10,3,['s3','i10','test2','i11','test4','bub','gyi','cld','u11','i13','hag','mco','ipm','pain','rvi-reverse','wye','cut','blf','s3','special','mau','i14','c24','s1']])
+  FoundList.append([10,3,10,3,['s3','i11','i14','rvi','cut','gyi','test4','blf','i13','hag','c24','cld','u11','test2','bub','wye','mau','i10','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([12,5,10,3,['s3','i11','i14','mau','i13','gyi','cut','i10','hag','c24','cld','u11','test2','bub','wye','rvi','test4','blf','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([14,7,12,5,['s3','hag','i10','wye','test2-reverse','cut','s3','special','gyi','bub','test4','blf','cld','c24','i11','i13','mau','u11','i14-reverse','rvi','mco','ipm','pain-reverse','s1']])
+  FoundList.append([14,7,13,6,['s3','hag','test2','bub','i11','wye','test4','c24','cld','u11','cut','mau','i10','gyi','i14','rvi','pain-reverse','ipm','mco','s1','special','blf','i13','s2']])
+  FoundList.append([14,7,13,6,['s3','hag','test2','bub','i11','wye','test4','c24','cld','u11','gyi','i10','cut','mau','i14','rvi','pain-reverse','ipm','mco','s1','special','blf','i13','s2']])
+  FoundList.append([14,7,13,6,['s3','hag','test2','bub','i11','wye','test4','c24','cld','u11','gyi','cut','i10','mau','i14','rvi','pain-reverse','ipm','mco','s1','special','i13','blf-reverse','s3']])
+  FoundList.append([14,7,13,6,['s3','hag','test2','bub','i11','wye','test4','c24','cld','u11','gyi','cut','i10','mau','i14','rvi','pain-reverse','ipm','mco','s1','special','blf','i13','s2']])
+  FoundList.append([13,6,13,6,['s3','hag','test4','i10','wye','c24','cut','s3','special','rvi','cld','bub','i13','mau','i11','u11','test2','blf','i14','gyi','mco','ipm','pain-reverse','s1']])
+  FoundList.append([10,3,10,3,['s3','i11-reverse','i14','rvi','cut','gyi','test4','blf','i13','hag','c24','cld','u11','test2','bub','wye','mau','i10','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([11,4,13,6,['s3','blf-reverse','i11','hag','i10','c24','wye','i13','mau','bub','test4','cld','test2','gyi','cut','rvi','pain','ipm','mco','s1','special','i14-reverse','u11-reverse','s1']])
+  FoundList.append([11,4,13,6,['s3','blf-reverse','i11','hag','i10','c24','wye','i13','mau','bub','test4','cld','test2','gyi','cut','rvi','pain','ipm','mco','s1','special','u11-reverse','i14-reverse','s1']])
+  FoundList.append([12,5,11,4,['s3','blf-reverse','i11','i14','mau','i13','gyi','cut','i10','hag','c24','cld','u11','test2','bub','wye','rvi','test4','s3','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([11,4,12,5,['s3','blf-reverse','hag','i13','rvi','i11','gyi','i10','test4','cut','c24','cld','u11','test2','bub','wye','mau','i14','s3','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([12,5,10,3,['s3','blf-reverse','test2','rvi','i13','gyi','cut','i10','hag','c24','cld','test4','u11','bub','wye','mau','i14','i11','s3','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([12,5,10,3,['s3','blf-reverse','test2','rvi','i13','gyi','cut','i10','hag','c24','cld','test4','u11','bub','wye','mau','i14','i11-reverse','s3','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([13,6,11,4,['s3','blf-reverse','c24','i13','u11','cut','gyi','test4','i11','cld','i14','rvi','hag','test2','bub','wye','mau','i10','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([10,3,9,2,['s3','pain-reverse','ipm','mco','rvi-reverse','c24','i13','i10','blf','test4','mau','bub','hag','cld','gyi','wye','i14-reverse','cut','u11-reverse','s1','special','test2','i11','s2']])
+  FoundList.append([7,0,10,3,['s3','test4-reverse','i11','c24-reverse','gyi','u11','test2','i10','i13','cld','bub','hag','mco','ipm','pain','rvi-reverse','wye','cut','blf','s3','special','mau','i14','s2']])
+  FoundList.append([7,0,10,3,['s3','test4-reverse','i11','c24-reverse','gyi','i14','test2','i10','i13','cld','bub','hag','mco','ipm','pain','rvi-reverse','wye','cut','blf','s3','special','mau','u11','s2']])
+  FoundList.append([12,5,10,3,['s3','test2','i11','i13','rvi','i14','blf','gyi','hag','cut','c24','cld','test4','u11','bub','wye','mau','i10','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([10,3,10,3,['s3','test2','hag','u11','cut','gyi','bub','i14','cld','i10','i13','mau','rvi','test4','blf','wye','i11','c24-reverse','s3','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([10,3,10,3,['s3','test2','hag','u11','cut','gyi','bub','i14','cld','i10','i13','mau','rvi','test4','blf','wye','i11-reverse','c24-reverse','s3','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([11,4,11,4,['s3','test2','hag','wye','c24-reverse','blf-reverse','s3','special','u11','cld','bub','mau','cut','test4','i10','i13','gyi','i11','i14','rvi','pain-reverse','ipm','mco','s3']])
+  FoundList.append([11,4,11,4,['s3','test2','hag','wye','c24-reverse','blf-reverse','s3','special','u11','cut','cld','bub','mau','test4','i10','i13','gyi','i11','i14','rvi','pain-reverse','ipm','mco','s3']])
+  FoundList.append([9,2,11,4,['s3','test2','mau','i11','i14','cut','gyi','u11','i13','rvi','cld','bub','hag','i10','wye','test4-reverse','blf','c24','s1','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([9,2,11,4,['s3','test2','mau','i11-reverse','i14','cut','gyi','u11','i13','rvi','cld','bub','hag','i10','wye','test4-reverse','blf','c24','s1','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([11,4,11,4,['s3','test2','i14','i11','i13','gyi','cut','i10','hag','c24','cld','test4','u11','bub','wye','mau','rvi','blf','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([10,3,10,3,['s3','test2','i14','i11','gyi','i10','i13','hag','cut','c24','cld','test4','u11','bub','wye','mau','rvi','blf','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([10,3,10,3,['s3','test2','i14','i11-reverse','gyi','i10','i13','hag','cut','c24','cld','test4','u11','bub','wye','mau','rvi','blf','s1','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([11,4,11,4,['s3','u11','i10','rvi','test4','gyi','i11','i13','hag','cut','c24','cld','i14','test2','bub','wye','mau','blf-reverse','s3','special','pain-reverse','ipm','mco','s3']])
+  FoundList.append([10,3,12,5,['s3','u11','hag','test2','cut','gyi','bub','i14','cld','i10','i13','mau','rvi','test4','blf','wye','i11','c24-reverse','s3','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([10,3,12,5,['s3','u11','hag','test2','cut','gyi','bub','i14','cld','i10','i13','mau','rvi','test4','blf','wye','i11-reverse','c24-reverse','s3','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([9,2,11,4,['s3','u11','hag','test4','cut','gyi','bub','i14','cld','test2','i10','i13','mau','rvi','blf','wye','i11','c24-reverse','s3','special','mco','ipm','pain-reverse','s1']])
+  FoundList.append([9,2,11,4,['s3','u11','hag','test4','cut','gyi','bub','i14','cld','test2','i10','i13','mau','rvi','blf','wye','i11-reverse','c24-reverse','s3','special','mco','ipm','pain-reverse','s1']])
+
+
+
+
+
+
+
+  '''
+  listoflists = []
+
+  #['cld','mco-reverse','fec','spp','hag','ipm-reverse','spp-reverse','blf-reverse','gyi-reverse','blackice','s3','bub-reverse','special','cut','pain-reverse','hag-reverse','rvi','main2-reverse','andy-reverse',
+  # 'gyi','laz4','mau','laz3','blf','rvi-reverse','pain','laz4-reverse','cld-reverse','i14-reverse','laz3-reverse','mco','s2','ipm','wye','main2','mau-reverse','i14','andy','bub','s1']
+  listoflists.append([14,7,10,3,['s3','fec','laz4','spp','andy','bub','gyi','cld','laz3','blackice','hag','mco','ipm','pain','rvi-reverse','wye','cut','blf','s3','special','mau','i14','main2','s1'],0])
+  listoflists.append([10,3,10,3,['s3','spp','i14','rvi','cut','gyi','andy','blf','blackice','hag','main2','cld','laz3','laz4','bub','wye','mau','fec','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([12,5,10,3,['s3','spp','i14','mau','blackice','gyi','cut','fec','hag','main2','cld','laz3','laz4','bub','wye','rvi','andy','blf','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([14,7,12,5,['s3','hag','fec','wye','laz4-reverse','cut','s3','special','gyi','bub','andy','blf','cld','main2','spp','blackice','mau','laz3','i14-reverse','rvi','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([14,7,13,6,['s3','hag','laz4','bub','spp','wye','andy','main2','cld','laz3','cut','mau','fec','gyi','i14','rvi','pain-reverse','ipm','mco','s1','special','blf','blackice','s2'],0])
+  listoflists.append([14,7,13,6,['s3','hag','laz4','bub','spp','wye','andy','main2','cld','laz3','gyi','fec','cut','mau','i14','rvi','pain-reverse','ipm','mco','s1','special','blf','blackice','s2'],0])
+  listoflists.append([14,7,13,6,['s3','hag','laz4','bub','spp','wye','andy','main2','cld','laz3','gyi','cut','fec','mau','i14','rvi','pain-reverse','ipm','mco','s1','special','blackice','blf-reverse','s3'],0])
+  listoflists.append([14,7,13,6,['s3','hag','laz4','bub','spp','wye','andy','main2','cld','laz3','gyi','cut','fec','mau','i14','rvi','pain-reverse','ipm','mco','s1','special','blf','blackice','s2'],0])
+  listoflists.append([13,6,13,6,['s3','hag','andy','fec','wye','main2','cut','s3','special','rvi','cld','bub','blackice','mau','spp','laz3','laz4','blf','i14','gyi','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([10,3,10,3,['s3','spp-reverse','i14','rvi','cut','gyi','andy','blf','blackice','hag','main2','cld','laz3','laz4','bub','wye','mau','fec','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([11,4,13,6,['s3','blf-reverse','spp','hag','fec','main2','wye','blackice','mau','bub','andy','cld','laz4','gyi','cut','rvi','pain','ipm','mco','s1','special','i14-reverse','laz3-reverse','s1'],0])
+  listoflists.append([11,4,13,6,['s3','blf-reverse','spp','hag','fec','main2','wye','blackice','mau','bub','andy','cld','laz4','gyi','cut','rvi','pain','ipm','mco','s1','special','laz3-reverse','i14-reverse','s1'],0])
+  listoflists.append([12,5,11,4,['s3','blf-reverse','spp','i14','mau','blackice','gyi','cut','fec','hag','main2','cld','laz3','laz4','bub','wye','rvi','andy','s3','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([11,4,12,5,['s3','blf-reverse','hag','blackice','rvi','spp','gyi','fec','andy','cut','main2','cld','laz3','laz4','bub','wye','mau','i14','s3','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([12,5,10,3,['s3','blf-reverse','laz4','rvi','blackice','gyi','cut','fec','hag','main2','cld','andy','laz3','bub','wye','mau','i14','spp','s3','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([12,5,10,3,['s3','blf-reverse','laz4','rvi','blackice','gyi','cut','fec','hag','main2','cld','andy','laz3','bub','wye','mau','i14','spp-reverse','s3','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([13,6,11,4,['s3','blf-reverse','main2','blackice','laz3','cut','gyi','andy','spp','cld','i14','rvi','hag','laz4','bub','wye','mau','fec','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([10,3,9,2,['s3','pain-reverse','ipm','mco','rvi-reverse','main2','blackice','fec','blf','andy','mau','bub','hag','cld','gyi','wye','i14-reverse','cut','laz3-reverse','s1','special','laz4','spp','s2'],0])
+  listoflists.append([7,0,10,3,['s3','andy-reverse','spp','main2-reverse','gyi','laz3','laz4','fec','blackice','cld','bub','hag','mco','ipm','pain','rvi-reverse','wye','cut','blf','s3','special','mau','i14','s2'],0])
+  listoflists.append([7,0,10,3,['s3','andy-reverse','spp','main2-reverse','gyi','i14','laz4','fec','blackice','cld','bub','hag','mco','ipm','pain','rvi-reverse','wye','cut','blf','s3','special','mau','laz3','s2'],0])
+  listoflists.append([12,5,10,3,['s3','laz4','spp','blackice','rvi','i14','blf','gyi','hag','cut','main2','cld','andy','laz3','bub','wye','mau','fec','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([10,3,10,3,['s3','laz4','hag','laz3','cut','gyi','bub','i14','cld','fec','blackice','mau','rvi','andy','blf','wye','spp','main2-reverse','s3','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([10,3,10,3,['s3','laz4','hag','laz3','cut','gyi','bub','i14','cld','fec','blackice','mau','rvi','andy','blf','wye','spp-reverse','main2-reverse','s3','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([11,4,11,4,['s3','laz4','hag','wye','main2-reverse','blf-reverse','s3','special','laz3','cld','bub','mau','cut','andy','fec','blackice','gyi','spp','i14','rvi','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([11,4,11,4,['s3','laz4','hag','wye','main2-reverse','blf-reverse','s3','special','laz3','cut','cld','bub','mau','andy','fec','blackice','gyi','spp','i14','rvi','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([9,2,11,4,['s3','laz4','mau','spp','i14','cut','gyi','laz3','blackice','rvi','cld','bub','hag','fec','wye','andy-reverse','blf','main2','s1','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([9,2,11,4,['s3','laz4','mau','spp-reverse','i14','cut','gyi','laz3','blackice','rvi','cld','bub','hag','fec','wye','andy-reverse','blf','main2','s1','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([11,4,11,4,['s3','laz4','i14','spp','blackice','gyi','cut','fec','hag','main2','cld','andy','laz3','bub','wye','mau','rvi','blf','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([10,3,10,3,['s3','laz4','i14','spp','gyi','fec','blackice','hag','cut','main2','cld','andy','laz3','bub','wye','mau','rvi','blf','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([10,3,10,3,['s3','laz4','i14','spp-reverse','gyi','fec','blackice','hag','cut','main2','cld','andy','laz3','bub','wye','mau','rvi','blf','s1','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([11,4,11,4,['s3','laz3','fec','rvi','andy','gyi','spp','blackice','hag','cut','main2','cld','i14','laz4','bub','wye','mau','blf-reverse','s3','special','pain-reverse','ipm','mco','s3'],0])
+  listoflists.append([10,3,12,5,['s3','laz3','hag','laz4','cut','gyi','bub','i14','cld','fec','blackice','mau','rvi','andy','blf','wye','spp','main2-reverse','s3','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([10,3,12,5,['s3','laz3','hag','laz4','cut','gyi','bub','i14','cld','fec','blackice','mau','rvi','andy','blf','wye','spp-reverse','main2-reverse','s3','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([9,2,11,4,['s3','laz3','hag','andy','cut','gyi','bub','i14','cld','laz4','fec','blackice','mau','rvi','blf','wye','spp','main2-reverse','s3','special','mco','ipm','pain-reverse','s1'],0])
+  listoflists.append([9,2,11,4,['s3','laz3','hag','andy','cut','gyi','bub','i14','cld','laz4','fec','blackice','mau','rvi','blf','wye','spp-reverse','main2-reverse','s3','special','mco','ipm','pain-reverse','s1'],0])
+  '''
+
+
+  '''
+  functional options 12-20-23 not full length, branch = 3
+  on 1: ['s1', 'hag', 'andy', 'spp', 'mau', 'laz4', 'rvi', 'cld', 'cut', 'laz3', 'gyi', 'i14', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'blackice', 's2']
+  on 2: ['s1', 'hag', 'andy', 'spp', 'mau', 'laz4', 'rvi', 'cld', 'cut', 'laz3', 'gyi', 'i14', 'wye', 'main2', 'blf', 's2', 'special', 'fec', 'blackice', 's2']
+  on 3: ['s1', 'hag', 'andy', 'fec', 'laz4', 'bub', 'rvi', 'cld', 'spp', 'laz3', 'gyi', 'i14', 'wye', 'mau', 'main2', 's3', 'special', 'cut', 'blf-reverse', 's2']
+  on 4: ['s1', 'hag', 'andy', 'fec', 'laz4', 'bub', 'rvi', 'cld', 'spp', 'laz3', 'gyi', 'i14', 'wye', 'main2', 'blackice', 's2', 'special', 'cut', 'blf-reverse', 's2']
+  on 5: ['s1', 'hag', 'andy', 'laz4', 'spp', 'bub', 'rvi', 'cld', 'cut', 'laz3', 'gyi', 'i14', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 6: ['s1', 'hag', 'andy', 'laz4', 'spp', 'bub', 'rvi', 'cld', 'cut', 'laz3', 'gyi', 'i14', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'blackice', 's2']
+  on 7: ['s1', 'hag', 'andy', 'laz4', 'cut', 'bub', 'rvi', 'cld', 'spp', 'laz3', 'gyi', 'i14', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 8: ['s1', 'hag', 'andy', 'laz4', 'cut', 'bub', 'rvi', 'cld', 'spp', 'laz3', 'gyi', 'i14', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'blackice', 's2']
+  on 9: ['s1', 'hag', 'andy', 'cut', 'mau', 'bub', 'rvi', 'cld', 'spp', 'laz3', 'gyi', 'i14', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'blackice', 's2']
+  on 10: ['s1', 'hag', 'andy', 'i14', 'cld', 'bub', 'rvi', 'laz4', 'blackice', 'cut', 'gyi', 'laz3', 'wye', 'main2', 'spp', 's3', 'special', 'fec', 'blf', 's3']
+  on 11: ['s1', 'hag', 'andy', 'i14', 'cld', 'bub', 'rvi', 'laz4', 'blackice', 'cut', 'gyi', 'laz3', 'wye', 'main2', 'spp-reverse', 's3', 'special', 'fec', 'blf', 's3']
+  on 12: ['s1', 'hag', 'andy', 'laz3', 'cld', 'bub', 'rvi', 'laz4', 'blackice', 'cut', 'gyi', 'i14', 'wye', 'main2', 'spp', 's3', 'special', 'fec', 'blf', 's3']
+  on 13: ['s1', 'hag', 'fec', 'main2', 'wye', 'andy', 'rvi', 'cld', 'bub', 'mau', 'laz3', 'blackice', 'cut', 'gyi', 'laz4', 's2', 'special', 'blf', 'i14-reverse', 's3']
+  on 14: ['s1', 'hag', 'fec', 'main2', 'wye', 'andy', 'rvi', 'cld', 'bub', 'mau', 'laz3', 'blackice', 'cut', 'gyi', 'laz4', 's3', 'special', 'blf', 'i14-reverse', 's3']
+  on 15: ['s1', 'hag', 'fec', 'main2', 'wye', 'laz3', 'andy', 'cld', 'bub', 'rvi', 'laz4', 'blackice', 'cut', 'gyi', 'spp', 's2', 'special', 'blf', 'i14-reverse', 's3']
+  on 16: ['s1', 'hag', 'laz4', 'spp', 'bub', 'rvi', 'cld', 'cut', 'laz3', 'gyi', 'i14', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 17: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'spp', 'bub', 'cut', 'gyi', 'blf', 's1', 'special', 'blackice', 'mau', 'i14', 's2']
+  on 18: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'spp', 's2', 'special', 'blackice', 'blf-reverse', 's3']
+  on 19: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'spp', 's2', 'special', 'blackice', 'i14', 's3']
+  on 20: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'spp', 'blf', 's1', 'special', 'blackice', 'i14', 's3']
+  on 21: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'spp', 's3', 'special', 'blackice', 'blf-reverse', 's3']
+  on 22: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'spp', 's3', 'special', 'blackice', 'i14', 's3']
+  on 23: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 's2', 'special', 'blackice', 'blf-reverse', 'spp-reverse', 's1']
+  on 24: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 's2', 'special', 'blackice', 'i14', 'spp', 's2']
+  on 25: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 's2', 'special', 'blackice', 'i14', 'spp-reverse', 's2']
+  on 26: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'mau', 'blf', 's1', 'special', 'blackice', 'i14', 's3']
+  on 27: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'andy', 'laz3', 'cut', 'gyi', 'bub', 'i14', 's3', 'special', 'blackice', 'blf-reverse', 's3']
+  on 28: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'bub', 'cut', 's3', 'special', 'blackice', 'andy', 'blf-reverse', 'i14-reverse', 's2']
+  on 29: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'bub', 'cut', 's3', 'special', 'blackice', 'andy', 'i14', 'blf', 's2']
+  on 30: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'cut', 'i14', 'spp', 'bub', 's2', 'special', 'blackice', 'andy', 's2']
+  on 31: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'cut', 'i14', 'spp', 'bub', 's2', 'special', 'blackice', 'blf-reverse', 's3']
+  on 32: ['s1', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'cut', 'i14', 'spp', 'bub', 'blf-reverse', 's3', 'special', 'blackice', 'andy', 's2']
+  on 33: ['s1', 'hag', 'laz4', 'cut', 'bub', 'rvi', 'cld', 'spp', 'laz3', 'gyi', 'i14', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 34: ['s1', 'hag', 'i14', 'spp', 'laz4', 'rvi', 'cld', 'fec', 'blackice', 'laz3', 'andy', 'gyi', 'wye', 'main2', 'bub', 's2', 'special', 'cut', 'blf', 's1']
+  on 35: ['s1', 'hag', 'i14', 'spp', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 36: ['s1', 'hag', 'i14', 'spp', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blf', 's3']
+  on 37: ['s1', 'hag', 'i14', 'spp', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'blackice', 's2', 'special', 'fec', 'blf', 's3']
+  on 38: ['s1', 'hag', 'i14', 'spp', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'blackice', 's3', 'special', 'fec', 'blf', 's3']
+  on 39: ['s1', 'hag', 'i14', 'spp', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'blackice', 's2']
+  on 40: ['s1', 'hag', 'i14', 'andy', 'cld', 'bub', 'rvi', 'laz4', 'blackice', 'cut', 'gyi', 'laz3', 'wye', 'main2', 'spp', 's3', 'special', 'fec', 'blf', 's3']
+  on 41: ['s1', 'hag', 'i14', 'andy', 'cld', 'bub', 'rvi', 'laz4', 'blackice', 'cut', 'gyi', 'laz3', 'wye', 'main2', 'spp-reverse', 's3', 'special', 'fec', 'blf', 's3']
+  on 42: ['s1', 'hag', 'laz3', 'bub', 'spp', 'rvi-reverse', 'cld', 'main2', 'wye', 'laz4-reverse', 'cut', 's3', 'special', 'gyi', 'fec', 'blackice', 'mau', 'i14', 's2']
+  on 43: ['s1', 'hag', 'blackice', 'andy', 'laz3', 'cld', 'laz4', 'rvi', 'cut', 'gyi', 'i14', 'wye', 'main2', 'spp', 's1', 'special', 'fec', 'blf', 's3']
+  on 44: ['s1', 'hag', 'blackice', 'andy', 'laz3', 'cld', 'laz4', 'rvi', 'cut', 'gyi', 'i14', 'wye', 'main2', 'spp-reverse', 's1', 'special', 'fec', 'blf', 's3']
+  on 45: ['s1', 'hag', 'blackice', 'mau', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'i14', 'wye', 'main2', 'spp', 's3', 'special', 'fec', 'blf', 's3']
+  on 46: ['s1', 'hag', 'blackice', 'mau', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'i14', 'wye', 'main2', 'spp-reverse', 's3', 'special', 'fec', 'blf', 's3']
+  on 47: ['s1', 'hag', 'blackice', 'mau', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'spp', 's3', 'special', 'fec', 'blf', 's3']
+  on 48: ['s1', 'hag', 'blackice', 'mau', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'spp-reverse', 's3', 'special', 'fec', 'blf', 's3']
+  on 49: ['s1', 'hag', 'blackice', 'i14', 'laz3', 'cld', 'laz4', 'andy', 'cut', 'gyi', 'bub', 'fec', 'wye', 'rvi', 'blf-reverse', 's2', 'special', 'spp', 'main2-reverse', 's2']
+  on 50: ['s1', 'hag', 'blackice', 'i14', 'laz3', 'cld', 'laz4', 'andy', 'cut', 'gyi', 'bub', 'fec', 'wye', 'rvi', 'blf-reverse', 's2', 'special', 'spp-reverse', 'main2-reverse', 's2']
+  on 51: ['s1', 'hag', 'cld', 'fec', 'blackice', 'rvi', 'wye', 'laz4-reverse', 'i14-reverse', 's1', 'special', 'gyi', 'cut', 'andy', 'bub', 'laz3', 'spp', 'blf', 's1']
+  on 52: ['s1', 'hag', 'cld', 'fec', 'blackice', 'rvi', 'wye', 'laz4-reverse', 'i14-reverse', 's1', 'special', 'gyi', 'cut', 'andy', 'bub', 'laz3', 'spp', 'blf', 's3']
+  on 53: ['s1', 'hag', 'cld', 'fec', 'blackice', 'rvi', 'wye', 'laz4-reverse', 'i14-reverse', 's1', 'special', 'gyi', 'cut', 'laz3', 'spp', 'blf', 'main2', 'andy', 's3']
+  on 54: ['s1', 'hag', 'cld', 'fec', 'blackice', 'rvi', 'wye', 'laz4-reverse', 'laz3-reverse', 's1', 'special', 'gyi', 'cut', 'i14', 'spp', 'blf', 'main2', 'andy', 's3']
+  on 55: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'andy', 'gyi', 'bub', 'rvi', 'cut', 'blf', 'blackice', 'main2-reverse', 's2']
+  on 56: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'mau', 'blf-reverse', 's2']
+  on 57: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'mau', 'main2', 's3']
+  on 58: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'main2', 'blf', 's1']
+  on 59: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'main2', 'blf', 's3']
+  on 60: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'andy', 'spp', 'blf', 's1']
+  on 61: ['s1', 'hag', 'cld', 'laz4', 'wye', 'i14-reverse', 'laz3-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'andy', 'spp', 'blf', 's3']
+  on 62: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'andy', 'gyi', 'bub', 'rvi', 'cut', 'blf', 'blackice', 'main2-reverse', 's2']
+  on 63: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'mau', 'blf-reverse', 's2']
+  on 64: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'mau', 'main2', 's3']
+  on 65: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'main2', 'blf', 's1']
+  on 66: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'spp', 'main2', 'blf', 's3']
+  on 67: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'andy', 'spp', 'blf', 's1']
+  on 68: ['s1', 'hag', 'cld', 'laz4', 'wye', 'laz3-reverse', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 'rvi', 'cut', 'gyi', 'bub', 'andy', 'spp', 'blf', 's3']
+  on 69: ['s1', 'hag', 'cld', 'laz3', 'blackice', 'rvi', 'fec', 'wye', 'laz4-reverse', 'mau-reverse', 'spp', 's1', 'special', 'gyi', 'bub', 'cut', 'main2', 'i14-reverse', 's3']
+  on 70: ['s1', 'hag', 'cld', 'laz3', 'blackice', 'rvi', 'fec', 'wye', 'laz4-reverse', 'mau-reverse', 'spp', 's1', 'special', 'gyi', 'bub', 'cut', 'main2', 'blf', 's1']
+  on 71: ['s1', 'hag', 'cld', 'laz3', 'blackice', 'rvi', 'fec', 'wye', 'laz4-reverse', 'mau-reverse', 'spp', 's1', 'special', 'gyi', 'bub', 'cut', 'main2', 'blf', 's3']
+  on 72: ['s1', 'hag', 'cld', 'laz3', 'blackice', 'rvi', 'fec', 'wye', 'laz4-reverse', 'mau-reverse', 'spp-reverse', 's1', 'special', 'gyi', 'bub', 'cut', 'main2', 'i14-reverse', 's3']
+  on 73: ['s1', 'hag', 'cld', 'laz3', 'blackice', 'rvi', 'fec', 'wye', 'laz4-reverse', 'mau-reverse', 'spp-reverse', 's1', 'special', 'gyi', 'bub', 'cut', 'main2', 'blf', 's1']
+  on 74: ['s1', 'hag', 'cld', 'laz3', 'blackice', 'rvi', 'fec', 'wye', 'laz4-reverse', 'mau-reverse', 'spp-reverse', 's1', 'special', 'gyi', 'bub', 'cut', 'main2', 'blf', 's3']
+  on 75: ['s1', 'i14-reverse', 'blackice', 'hag', 'laz3', 'bub', 'rvi', 'cld', 'cut', 'gyi', 'andy', 'laz4', 'wye', 'main2', 'spp', 's3', 'special', 'fec', 'blf', 's3']
+  on 76: ['s1', 'i14-reverse', 'blackice', 'andy', 'spp', 'hag', 'main2', 'cld', 'laz4', 'gyi', 'bub', 'fec', 'wye', 'rvi', 'laz3', 's2', 'special', 'cut', 'blf-reverse', 's2']
+  on 77: ['s1', 'i14-reverse', 'blackice', 'andy', 'spp', 'hag', 'main2', 'cld', 'laz4', 'gyi', 'bub', 'fec', 'wye', 'rvi', 'laz3', 's3', 'special', 'cut', 'blf-reverse', 's2']
+  on 78: ['s1', 'spp', 'hag', 'andy', 'i14', 'cld', 'laz4', 'rvi', 'cut', 'gyi', 'laz3', 'wye', 'main2', 'blackice', 's2', 'special', 'fec', 'blf', 's3']
+  on 79: ['s1', 'spp', 'hag', 'andy', 'laz3', 'cld', 'laz4', 'rvi', 'cut', 'gyi', 'i14', 'wye', 'main2', 'blackice', 's2', 'special', 'fec', 'blf', 's3']
+  on 80: ['s1', 'spp', 'hag', 'i14', 'bub', 'andy', 'cld', 'cut', 'laz4', 'gyi', 'laz3', 'wye', 'rvi', 'mco', 'ipm', 'pain-reverse', 's1', 'special', 'fec', 'blackice', 's2']
+  on 81: ['s1', 'spp', 'hag', 'i14', 'bub', 'wye', 'main2', 'cld', 'laz3', 'rvi', 'fec', 'blackice', 'gyi', 'cut', 's2', 'special', 'andy-reverse', 'blf', 's1']
+  on 82: ['s1', 'spp', 'hag', 'laz3', 'bub', 'wye', 'main2', 'cld', 'i14', 'rvi', 'fec', 'blackice', 'gyi', 'cut', 's2', 'special', 'andy-reverse', 'blf', 's1']
+  on 83: ['s1', 'spp', 'hag', 'blackice', 'mau', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'i14', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'laz4-reverse', 's1']
+  on 84: ['s1', 'spp', 'hag', 'blackice', 'mau', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'blf', 's1', 'special', 'fec', 'laz4-reverse', 's1']
+  on 85: ['s1', 'spp', 'hag', 'blackice', 'mau', 'bub', 'laz3', 'cld', 'laz4', 'gyi', 'cut', 'fec', 'main2', 'wye', 'rvi', 'blf', 's1', 'special', 'i14-reverse', 'andy-reverse', 's1']
+  on 86: ['s1', 'spp', 'andy', 'hag', 'cld', 'laz4', 'mau', 'rvi', 'cut', 'gyi', 'laz3', 'wye', 'main2', 'i14-reverse', 's1', 'special', 'fec', 'blackice', 's2']
+  on 87: ['s1', 'spp', 'mau', 'hag', 'blackice', 'andy', 'rvi', 'cld', 'bub', 'gyi', 'cut', 'fec', 'main2', 'wye', 'i14', 'laz3', 's1', 'special', 'laz4-reverse', 'blf', 's1']
+  on 88: ['s1', 'spp', 'mau', 'hag', 'blackice', 'andy', 'rvi', 'cld', 'bub', 'gyi', 'cut', 'fec', 'main2', 'wye', 'i14', 'laz3', 's2', 'special', 'laz4-reverse', 'blf', 's1']
+  on 89: ['s1', 'spp', 'mau', 'hag', 'blackice', 'andy', 'rvi', 'cld', 'bub', 'gyi', 'cut', 'fec', 'main2', 'wye', 'laz3', 'i14', 's1', 'special', 'laz4-reverse', 'blf', 's1']
+  on 90: ['s1', 'spp', 'mau', 'hag', 'blackice', 'andy', 'rvi', 'cld', 'bub', 'gyi', 'cut', 'fec', 'main2', 'wye', 'laz3', 'i14', 's2', 'special', 'laz4-reverse', 'blf', 's1']
+  on 91: ['s1', 'spp', 'i14', 'hag', 'cld', 'laz4', 'rvi', 'andy', 'cut', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 92: ['s1', 'spp', 'i14', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 93: ['s1', 'spp', 'i14', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blf', 's3']
+  on 94: ['s1', 'spp', 'i14', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'blackice', 's2', 'special', 'fec', 'blf', 's3']
+  on 95: ['s1', 'spp', 'i14', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'main2', 'blackice', 's3', 'special', 'fec', 'blf', 's3']
+  on 96: ['s1', 'spp', 'i14', 'mau', 'cld', 'bub', 'hag', 'rvi', 'cut', 'gyi', 'laz4', 'fec', 'wye', 'laz3', 'main2', 's1', 'special', 'andy', 'blf-reverse', 's2']
+  on 97: ['s1', 'spp', 'i14', 'mau', 'cld', 'bub', 'hag', 'rvi', 'cut', 'gyi', 'laz4', 'fec', 'wye', 'laz3', 'main2', 's1', 'special', 'andy', 'blf-reverse', 's3']
+  on 98: ['s1', 'spp', 'i14', 'cld', 'bub', 'hag', 'rvi', 'fec', 'cut', 'wye', 'laz3-reverse', 'blackice', 's2', 'special', 'gyi', 'andy', 'blf-reverse', 'laz4', 's2']
+  on 99: ['s1', 'spp', 'i14', 'cld', 'bub', 'hag', 'rvi', 'fec', 'cut', 'wye', 'laz3-reverse', 'blackice', 's2', 'special', 'gyi', 'andy', 'mau', 'blf-reverse', 's2']
+  on 100: ['s1', 'spp', 'i14', 'cld', 'bub', 'hag', 'rvi', 'fec', 'cut', 'wye', 'laz3-reverse', 'blackice', 's2', 'special', 'gyi', 'andy', 'mau', 'main2', 's3']
+  on 101: ['s1', 'spp', 'i14', 'cld', 'bub', 'hag', 'rvi', 'fec', 'cut', 'wye', 'laz3-reverse', 'blackice', 's2', 'special', 'gyi', 'andy', 'main2', 'blf', 's1']
+  on 102: ['s1', 'spp', 'laz3', 'hag', 'cld', 'laz4', 'rvi', 'andy', 'cut', 'gyi', 'i14', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blackice', 's2']
+  on 103: ['s1', 'spp', 'laz3', 'cld', 'bub', 'hag', 'fec', 'wye', 'laz4-reverse', 'cut', 's3', 'special', 'gyi', 'i14', 'rvi', 'blf', 'blackice', 'main2-reverse', 's2']
+  on 104: ['s1', 'spp', 'blackice', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'i14-reverse', 'blf', 's3']
+  on 105: ['s1', 'spp', 'blackice', 'laz4', 'bub', 'rvi', 'cld', 'cut', 'andy', 'gyi', 'laz3', 'wye', 'mau', 'main2', 's3', 'special', 'fec', 'blf', 's3']
+  on 106: ['s1', 'spp', 'blackice', 'mau', 'cld', 'bub', 'hag', 'rvi', 'cut', 'gyi', 'laz4', 'fec', 'wye', 'laz3', 'main2', 's1', 'special', 'andy', 'blf-reverse', 's2']
+  on 107: ['s1', 'spp', 'blackice', 'mau', 'cld', 'bub', 'hag', 'rvi', 'cut', 'gyi', 'laz4', 'fec', 'wye', 'laz3', 'main2', 's1', 'special', 'andy', 'blf-reverse', 's3']
+  on 108: ['s1', 'spp', 'cld', 'andy', 'blackice', 'fec', 'hag', 'rvi', 'cut', 'gyi', 'bub', 'laz4', 'wye', 'laz3', 'i14', 's3', 'special', 'main2-reverse', 'blf', 's2']
+  on 109: ['s1', 'spp', 'cld', 'mau', 'wye', 'i14-reverse', 'blackice', 'fec', 's1', 'special', 'gyi', 'bub', 'rvi', 'cut', 'laz3-reverse', 'main2-reverse', 'blf-reverse', 'laz4', 's3']
+  on 110: ['s1', 'spp', 'cld', 'mau', 'wye', 'laz3-reverse', 'blackice', 'fec', 's1', 'special', 'gyi', 'bub', 'rvi', 'cut', 'i14-reverse', 'main2-reverse', 'blf-reverse', 'laz4', 's3']
+  on 111: ['s1', 'spp', 'cld', 'laz3', 'main2-reverse', 'i14', 'rvi', 'hag', 'fec', 'wye', 'laz4-reverse', 'cut', 's3', 'special', 'gyi', 'bub', 'mau', 'blf', 's1']
+  on 112: ['s1', 'spp', 'main2-reverse', 'laz3', 'andy', 'hag', 'cld', 'bub', 'rvi', 'laz4', 'cut', 'gyi', 'i14', 'wye', 'mau', 'blf-reverse', 's3', 'special', 'fec', 'blackice', 's2']
+
+
+
+
+  on 1: ['s1', 'hag', 'andy', 'laz4', 'wye', 'mau', 'main2', 'cld', 'laz3', 'cut', 'rvi', 'spp', 'gyi', 'i14', 's2', 'special', 'fec', 'bub-reverse', 'blf', 'blackice', 's3']
+  on 2: ['s1', 'hag', 'spp', 'mau', 'laz4', 'bub', 'wye', 'main2', 'cld', 'laz3', 'rvi', 'fec', 'blackice', 'gyi', 'cut', 's2', 'special', 'andy-reverse', 'blf', 'i14-reverse', 's2']
+  on 3: ['s1', 'hag', 'i14', 'bub', 'wye', 'mau', 'andy', 'laz3', 'cld', 'laz4', 'rvi', 'spp', 'gyi', 'fec', 's1', 'special', 'blf', 'blackice', 'cut', 'main2-reverse', 's3']
+  on 4: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'cut', 'i14', 's2', 'special', 'blackice', 'blf-reverse', 'bub', 's2']
+  on 5: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'cut', 'i14', 's2', 'special', 'blackice', 'blf-reverse', 'bub', 's3']
+  on 6: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'cut', 'i14', 's3', 'special', 'blackice', 'blf-reverse', 'bub', 's2']
+  on 7: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'cut', 'i14', 's3', 'special', 'blackice', 'blf-reverse', 'bub', 's3']
+  on 8: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'bub', 'i14', 's1', 'special', 'blackice', 'blf-reverse', 'cut', 's2']
+  on 9: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'bub', 's2', 'special', 'blackice', 'blf-reverse', 'cut', 'i14', 's2']
+  on 10: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'bub', 's3', 'special', 'blackice', 'blf-reverse', 'cut', 'i14', 's2']
+  on 11: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'bub', 's3', 'special', 'blackice', 'blf-reverse', 'cut', 'i14', 's3']
+  on 12: ['s1', 'mau', 'hag', 'laz4', 'fec', 'wye', 'rvi', 'main2', 'cld', 'laz3', 'gyi', 'spp', 'andy', 'i14', 'cut', 's1', 'special', 'blackice', 'blf-reverse', 'bub', 's2']
+  '''
