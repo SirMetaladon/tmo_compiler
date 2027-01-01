@@ -5,8 +5,13 @@ TMO Project. Author: Metaladon.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
+
+from .constants import TOOL_VERSION
 
 from .annotate import annotate_module
 from .classify import classify_inventory
@@ -89,6 +94,32 @@ def analyze_nodes(nodes, module_name: str, after_fix: bool = False) -> dict:
     }
 
 
+def _source_fingerprint(source_path: Path) -> dict:
+    data = source_path.read_bytes()
+    mtime = datetime.fromtimestamp(source_path.stat().st_mtime, timezone.utc).isoformat()
+    return {
+        "source": str(source_path),
+        "source_mtime": mtime,
+        "source_sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def _tool_commit() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=Path(__file__).resolve().parents[1],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return ""
+    if result.returncode != 0:
+        return ""
+    return result.stdout.strip()
+
+
 def _refuse_overwrite(source_path: Path, onboarded_path: Path) -> None:
     if source_path.resolve() == onboarded_path.resolve():
         raise ValueError(f"refusing to overwrite input VMF: {source_path}")
@@ -151,8 +182,11 @@ def onboard_vmf(
         "author": "Metaladon",
         "module": module_name,
         "slug": module_slug(module_name),
-        "source": str(source_path),
+        **_source_fingerprint(source_path),
         "onboarded_vmf": str(onboarded_path),
+        "onboarded_at": datetime.now(timezone.utc).isoformat(),
+        "tool_version": TOOL_VERSION,
+        "tool_commit": _tool_commit(),
         "fixes_applied": apply_fix,
         "canonical_origin": "frame_min_xy_0_floor_z_0",
         "cell_size": 4080,
@@ -203,7 +237,16 @@ def onboard_vmf(
 
 def _vmf_files(source_path: Path) -> list[Path]:
     if source_path.is_dir():
-        return sorted(path for path in source_path.rglob("*.vmf") if path.is_file())
+        files = []
+        for path in source_path.rglob("*.vmf"):
+            if not path.is_file():
+                continue
+            if "onboarded" in path.relative_to(source_path).parts:
+                continue
+            if path.name.endswith("_onboarded.vmf"):
+                continue
+            files.append(path)
+        return sorted(files)
     return [source_path]
 
 

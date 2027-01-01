@@ -39,7 +39,7 @@ MISSING_ROOT_MESSAGE = (
     "VMF root is not set. Pass a module path or --vmf-root, set TMO_VMF_ROOT, "
     "or copy onboarding/settings.example.json to onboarding/settings.local.json "
     "and set vmf_root. Originals stay in that folder; onboarded files are written "
-    "to a sibling folder and never overwrite the inputs."
+    "to the onboarded/ subfolder and never overwrite the inputs."
 )
 
 
@@ -80,9 +80,9 @@ def resolve_onboarded_dir(vmf_root: Path | None, cli_value: str | None = None) -
         return Path(value).expanduser()
     if vmf_root is None:
         return None
-    # Sibling folder beside the originals, never inside them.
-    # .../VMFs/tmodule -> .../VMFs/tmodule_onboarded
-    return vmf_root.parent / f"{vmf_root.name}_onboarded"
+    # Bot-owned output folder inside the module root.
+    # .../VMFs/tmodule -> .../VMFs/tmodule/onboarded
+    return vmf_root / "onboarded"
 
 
 def resolve_gap_filler_model(cli_value: str | None = None) -> str:

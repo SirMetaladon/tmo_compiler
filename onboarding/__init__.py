@@ -7,7 +7,8 @@ Original contributor files stay untouched. Onboarding writes a separate
 annotated copy plus a sidecar manifest that downstream TMO tools can trust.
 """
 
+from .constants import TOOL_VERSION
 from .pipeline import onboard_path, onboard_vmf
 
 __all__ = ["onboard_path", "onboard_vmf"]
-__version__ = "0.1.0"
+__version__ = TOOL_VERSION

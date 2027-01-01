@@ -27,13 +27,15 @@ Copy `onboarding/settings.example.json` to `onboarding/settings.local.json` and 
 
 There is no hard-coded machine path. If neither an input path nor a VMF root is set, the command stops and says how to set one.
 
-If `onboarded_dir` is empty and the VMF root is `.../VMFs/tmodule`, output goes to the sibling folder `.../VMFs/tmodule_onboarded/`. Subfolder layout is preserved. Output names are:
+If `onboarded_dir` is empty and the VMF root is `.../VMFs/tmodule`, output goes to `.../VMFs/tmodule/onboarded/`. That folder belongs to the bot. Subfolder layout is preserved. Output names are:
 
 - `<stem>_onboarded.vmf`
 - `<stem>.manifest.json`
 - `<stem>.report.md`
 
-The tool refuses to write those files into the original module folder.
+Each run overwrites that module's previous onboarded files. The originals stay untouched and can be run again. The scanner skips the `onboarded/` folder so those copies are not treated as new inputs.
+
+The tool refuses to write onboarded files into the same folder as the original module files.
 
 ## Module standard
 
@@ -77,7 +79,7 @@ Not changed automatically:
 - Gaps larger than 8 units, such as 80-unit gaps.
 - Moving, teleport, and path systems. Desert Bus highway cars are intentional and stay in place.
 
-`trakpak3_rsg` stock straights start at 32 units. No `s0008` model was confirmed in that pack. Until `gap_filler_model` is set, 8-unit gaps are listed as a TODO and left unfilled.
+The 8-unit filler will be BlackIce's 8-unit track piece, packed with the map. Its model path is still a config value. Until `gap_filler_model` is set, 8-unit gaps are listed as a TODO and left unfilled.
 
 ## Reachability
 
@@ -100,11 +102,19 @@ Each pair is reported as `PASS`, `FAIL`, or `UNKNOWN`. A single-end module is `N
 
 Each module writes `<stem>.manifest.json` with schema `tmo-onboard-manifest/1`. Important fields include the frame, endpoints with relative `z`, original offsets, fixes, QC findings, and `reachability.pairs`.
 
+Each manifest also records provenance for a tracking sheet:
+
+- `source`: source file path
+- `source_mtime`: source modified time, UTC
+- `source_sha256`: source file hash
+- `tool_version` and `tool_commit`
+- `onboarded_at`: UTC time of the run
+
 ## CLI
 
 ```bash
 python -m onboarding --vmf-root /path/to/VMFs/tmodule --fix --report
-python -m onboarding /path/to/module.vmf --out /path/to/VMFs/tmodule_onboarded --fix --report
+python -m onboarding /path/to/VMFs/tmodule/module.vmf --out /path/to/VMFs/tmodule/onboarded --fix --report
 ```
 
 Python 3.10+ and the standard library only.
@@ -115,7 +125,7 @@ Python 3.10+ and the standard library only.
 python -m unittest discover -s onboarding/tests -v
 ```
 
-The suite builds tiny synthetic VMF text in the test code. It does not load real modules, and the repository contains no VMF files.
+The suite keeps synthetic unit tests that build tiny VMF text in the test code. Real-module tests read from `TMO_VMF_ROOT` and are skipped when that folder is not set. The repository contains no VMF files.
 
 ## How to add a QC check
 

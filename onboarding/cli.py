@@ -53,11 +53,9 @@ def main(argv: list[str] | None = None) -> int:
     if out_dir is None:
         print(MISSING_ROOT_MESSAGE, file=sys.stderr)
         return 2
-    if source.is_dir() and out_dir.resolve() == source.resolve():
-        print("refusing to write onboarded files into the original module folder", file=sys.stderr)
-        return 2
-    if source.is_file() and out_dir.resolve() == source.parent.resolve():
-        print("refusing to write onboarded files into the original module folder", file=sys.stderr)
+    source_dir = source if source.is_dir() else source.parent
+    if out_dir.resolve() == source_dir.resolve():
+        print("refusing to write onboarded files beside the original module files", file=sys.stderr)
         return 2
 
     results = onboard_path(

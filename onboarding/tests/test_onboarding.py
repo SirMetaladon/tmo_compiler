@@ -1,8 +1,9 @@
-"""Small synthetic tests for TMO onboarding.
+"""Synthetic and optional real-module tests for TMO onboarding.
 
 TMO Project. Author: Metaladon.
 
-These tests build tiny VMF text in memory. They do not load real modules.
+Synthetic tests build tiny VMF text in memory. Real-module tests run only
+when TMO_VMF_ROOT points at a local module folder.
 """
 
 from __future__ import annotations
@@ -19,8 +20,8 @@ if str(ROOT) not in sys.path:
 
 from onboarding.cli import main
 from onboarding.pipeline import analyze_nodes, onboard_vmf
-from onboarding.settings import MISSING_ROOT_MESSAGE, get
-from onboarding.vmf_ast import parse_vmf
+from onboarding.settings import MISSING_ROOT_MESSAGE, get, resolve_vmf_root
+from onboarding.vmf_ast import parse_vmf, parse_vmf_file
 
 
 def _side(sid: int, plane: str, material: str) -> str:
@@ -214,6 +215,67 @@ class SyntheticModuleTests(unittest.TestCase):
         above = [f for f in analysis["findings"] if f.check == "content_above_ceiling"]
         self.assertTrue(above)
         self.assertTrue(all(f.severity == "info" for f in above))
+
+
+def _find_module(root: Path, token: str) -> Path | None:
+    matches = sorted(
+        path for path in root.rglob("*.vmf")
+        if token in path.name.lower() and "onboarded" not in path.parts and not path.name.endswith("_onboarded.vmf")
+    )
+    return matches[0] if matches else None
+
+
+@unittest.skipUnless(resolve_vmf_root(), "TMO_VMF_ROOT is not set")
+class RealModuleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        root = resolve_vmf_root()
+        assert root is not None
+        cls.root = root
+        cls.desert = _find_module(root, "desertbus")
+        cls.gold = _find_module(root, "goldstone")
+        cls.pfh = _find_module(root, "spdaylight_pfh") or _find_module(root, "pfh")
+        cls.newburg = _find_module(root, "newburg")
+
+    def test_desertbus_shell_and_endpoint_offset(self) -> None:
+        if self.desert is None:
+            self.skipTest("Desert Bus VMF not found under TMO_VMF_ROOT")
+        analysis = analyze_nodes(parse_vmf_file(self.desert), self.desert.stem, False)
+        self.assertAlmostEqual(analysis["frame"].shell_size[1], 4084.0, places=2)
+        self.assertTrue(any(ep.along_edge_offset == 16.0 for ep in analysis["endpoints"]))
+
+    def test_goldstone_hidden_ceiling_and_eight_unit_gaps(self) -> None:
+        if self.gold is None:
+            self.skipTest("Goldstone VMF not found under TMO_VMF_ROOT")
+        analysis = analyze_nodes(parse_vmf_file(self.gold), self.gold.stem, False)
+        self.assertTrue(any(f.check == "visible_ceiling_coverage" for f in analysis["findings"]))
+        gaps = [ep.internal_gap for ep in analysis["endpoints"]]
+        self.assertEqual(len(gaps), 2)
+        self.assertTrue(all(gap == 8.0 for gap in gaps))
+
+    def test_pfh_temp_blocks_and_double_track(self) -> None:
+        if self.pfh is None:
+            self.skipTest("Ponoma Foothills VMF not found under TMO_VMF_ROOT")
+        analysis = analyze_nodes(parse_vmf_file(self.pfh), self.pfh.stem, False)
+        temp = [f for f in analysis["findings"] if f.check == "temporary_blocks"]
+        self.assertGreaterEqual(len(temp), 2)
+        self.assertTrue(all(ep.double_track for ep in analysis["endpoints"]))
+
+    def test_newburg_endstubs_and_manifest_provenance(self) -> None:
+        if self.newburg is None:
+            self.skipTest("Newburg VMF not found under TMO_VMF_ROOT")
+        analysis = analyze_nodes(parse_vmf_file(self.newburg), self.newburg.stem, False)
+        self.assertEqual(len(analysis["endpoints"]), 2)
+        self.assertTrue(all("endstubs" in [v.lower() for v in ep.visgroups] for ep in analysis["endpoints"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            result = onboard_vmf(self.newburg, Path(tmp) / "onboarded", apply_fix=True, write_report=False)
+            self.assertEqual(result["source"], str(self.newburg))
+            self.assertTrue(result["source_sha256"])
+            self.assertTrue(result["source_mtime"])
+            self.assertTrue(result["onboarded_at"])
+            self.assertTrue(result["tool_version"])
+            written = analyze_nodes(parse_vmf_file(result["onboarded_vmf"]), self.newburg.stem, True)
+            self.assertAlmostEqual(written["frame"].floor_bbox[2], 0.0, places=2)
 
 
 if __name__ == "__main__":
