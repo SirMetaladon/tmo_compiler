@@ -2,101 +2,110 @@
 
 Author: Metaladon
 
-This folder is the intake system for the **TMO Project**. TMO means **TrackPack Modular**: a modular Garry's Mod train-map standard in the same family as Free-Mo or T-Trak. Contributors author each module as a Hammer / Hammer++ VMF inside a standard skybox cell. Those original files stay untouched.
+This folder is the intake system for the **TMO Project**. TMO means **TrackPack Modular**: a modular Garry's Mod train-map standard in the same family as Free-Mo or T-Trak. Contributors author each module as a Hammer / Hammer++ VMF inside a standard skybox cell.
 
-Onboarding writes a separate **onboarded** VMF for each module: a bot-edited, annotated copy that later TMO tools can trust. The stitcher that chains modules along an AMC route should read the sidecar manifest, not guess from the raw contributor file.
+Original module files are data, not code. They stay outside this repository. Onboarding reads them from a local VMF root and writes a separate onboarded copy, manifest, and report. It never overwrites an input.
 
 The classifier is deterministic, rule-based Python. If a rule cannot classify something confidently, the report flags it for human review.
 
+## Paths
+
+Machine paths are separate from the onboarding rules. Each key is looked up in this order:
+
+1. A CLI flag
+2. An environment variable
+3. `onboarding/settings.local.json` (gitignored)
+4. The empty defaults in `onboarding/settings.py`
+
+Copy `onboarding/settings.example.json` to `onboarding/settings.local.json` and fill in the local folders.
+
+| Key | Environment variable | CLI flag | Meaning |
+| --- | --- | --- | --- |
+| `vmf_root` | `TMO_VMF_ROOT` | `--vmf-root` | Folder of original module VMFs, including subfolders |
+| `onboarded_dir` | `TMO_ONBOARDED_DIR` | `--out` | Folder for onboarded output |
+| `gap_filler_model` | `TMO_GAP_FILLER_MODEL` | `--gap-filler-model` | Model used to fill exact 8-unit stub gaps |
+
+There is no hard-coded machine path. If neither an input path nor a VMF root is set, the command stops and says how to set one.
+
+If `onboarded_dir` is empty and the VMF root is `.../VMFs/tmodule`, output goes to the sibling folder `.../VMFs/tmodule_onboarded/`. Subfolder layout is preserved. Output names are:
+
+- `<stem>_onboarded.vmf`
+- `<stem>.manifest.json`
+- `<stem>.report.md`
+
+The tool refuses to write those files into the original module folder.
+
 ## Module standard
 
-- Cells are 4080 x 4080 Hammer units. A module occupies one or more cells (3x1, 2x2, L-shapes, and so on).
-- The full stitched map is an 8x8 grid: `8 * 4080 = 32640`, inside Source's +/-16384 world.
-- Each module is enclosed by 16-unit `tools/toolsskybox` walls and a skybox ceiling, with a nodraw floor. Some files hide that shell.
-- Mainline endpoints sit at the center of a cell edge. The usual stub is the short TrakPak3 straight `models/trakpak3_rsg/straights/s0064_0fw_0pg_+0064x00000x0000.mdl`.
+- Cells are 4080 x 4080 Hammer units. A module occupies one or more cells.
+- The full stitched map is an 8x8 grid: `8 * 4080 = 32640`.
+- Each module is enclosed by 16-unit `tools/toolsskybox` walls and a skybox ceiling, with a nodraw floor.
+- Mainline endpoints sit at the center of a cell edge. The usual stub is `s0064_0fw_0pg_+0064x00000x0000.mdl`.
 - Endpoint midpoint = `origin - 32 * forward(yaw)`.
-- Authors have grouped stubs in visgroups named `ends`, `endstubs`, `endtrack`, `end`, and similar. Some hide the stubs.
+- A module may have any number of ends: one for staging, two for a through route, three for a wye, and so on.
 - Double-track ends use a split switch whose model name contains `m0fw_0fw_0fw_minr2048`.
 - Modules may rotate 0 / 90 / 180 / 270 degrees. Mirroring is not allowed.
-- Authored origins vary: centered on the world origin, starting at 0, or sitting at negative Z.
-
-The snapped cell frame is derived from 4080-sized floor and ceiling slabs when they exist. The raw skybox bounds are kept separately so an oversized shell can be reported.
 
 ## Canonical origin
 
-Onboarded copies are translated so the snapped frame's minimum X and minimum Y sit at `0, 0`. Z is left unchanged, because module floors are authored at different elevations.
+Onboarded copies are translated so the snapped frame minimum is at `X = 0`, `Y = 0` and the bottom of the shell floor is at `Z = 0`. Endpoint heights in the manifest are relative to that datum.
 
 ## Pipeline
 
-1. **Parse** the VMF losslessly: hidden objects, visgroups, duplicate keys, displacements, and Hammer++ face vertices.
-2. **Classify** shell walls, ceilings, floors, end stubs, double-track connectors, temporary blocks, environment entities, and content. Classification uses texture, geometry, and position.
-3. **Grid fit** the module from the shell and cell slabs, snap to 4080 multiples, and record occupied cells plus endpoint sides.
-4. **Stub audit** checks centering, boundary plane, gap to internal track, visibility, and double-track connectors.
-5. **Fix** only the onboarded copy, and only where the repair is safe. Every repair is logged.
-6. **Annotate** standard `tmo_*` visgroups and write a sidecar JSON manifest.
-7. **Report** a per-module Markdown file and a batch summary.
-8. **Re-parse** the written VMF and run QC again so the manifest describes the file downstream tools will actually read.
+1. Parse the VMF losslessly.
+2. Classify shell, stubs, double-track connectors, temporary geometry, environment entities, movers, and content.
+3. Fit the 4080 frame and audit endpoints.
+4. Build a directed track graph and test pairwise end-to-end travel.
+5. With `--fix`, apply safe repairs to the onboarded copy only.
+6. Annotate `tmo_*` visgroups and write the manifest and report.
+7. Re-parse the written VMF and run QC again.
 
-## Safe fixes
+## Fixes
 
 Applied only with `--fix`:
 
 - Unhide classified shell brushes and end stubs.
-- Hide skybox extras that stick outside the snapped 4080 frame (4-unit fakecaps, 16-unit seal walls, and similar).
-- Remove temporary extension blocks that use an end/jig/measure convention and stick outside the cell.
 - Move environment entities into a hidden group.
 - Prefix generic entity names with `tmo_<module>_`.
-- Translate the module to the canonical origin.
+- Fill exact 8-unit stub gaps when `gap_filler_model` is set.
+- Translate the module onto the canonical origin and floor datum.
 
-Not auto-fixed, because moving authored rail can break the module:
+Not changed automatically:
 
-- Endpoints that are off the cell-edge center.
-- Gaps between a stub and internal track.
-- Content that sits outside the box or above the ceiling, unless it matches the temporary-block rule.
+- Geometry outside the box, including temporary blocks. Those are reported only.
+- Off-center endpoints.
+- Gaps larger than 8 units, such as 80-unit gaps.
+- Moving, teleport, and path systems. Desert Bus highway cars are intentional and stay in place.
 
-Those stay in the report for Metaladon to review.
+`trakpak3_rsg` stock straights start at 32 units. No `s0008` model was confirmed in that pack. Until `gap_filler_model` is set, 8-unit gaps are listed as a TODO and left unfilled.
 
-## Visgroups written into the onboarded VMF
+## Reachability
+
+A module is valid only when every entrance has a direct path to every other entrance. A train must be able to travel between any two ends without stopping and backing up, respecting switch direction. Plain track is bidirectional. A switch allows travel between the points and either leg, but not from one heel to the other.
+
+Each pair is reported as `PASS`, `FAIL`, or `UNKNOWN`. A single-end module is `N/A`.
+
+## Visgroups
 
 | Visgroup | Meaning |
 | --- | --- |
 | `tmo_shell` | Skybox walls, ceiling, and nodraw floor |
-| `tmo_stub_A` / `tmo_stub_B` | Mainline end stubs. A is the higher endpoint; equal elevations order N, W, E, S |
-| `tmo_dtconn_A` / `tmo_dtconn_B` | Double-track split switch near that endpoint |
+| `tmo_stub_A`, `tmo_stub_B`, ... | Mainline end stubs. A is the higher endpoint; equal elevations order N, W, E, S |
+| `tmo_dtconn_A`, `tmo_dtconn_B`, ... | Double-track split switch near that endpoint |
 | `tmo_temp` | Temporary or measure geometry identified during classification |
 | `tmo_env` | Per-module environment entities |
 | `tmo_content` | Remaining module content |
 
-Original author visgroups are preserved. The `tmo_*` groups are added beside them.
+## Manifest
 
-## Manifest schema
-
-Each module writes `<slug>.manifest.json` with schema `tmo-onboard-manifest/1`.
-
-Important fields:
-
-- `cell_size`: 4080
-- `canonical_origin`: `min_corner_xy_0`
-- `frame.cells`: occupied cell indices after the snap
-- `frame.shell_size`: skybox span used by QC
-- `endpoints[]`: `label`, `pos`, `heading`, `z`, `side`, `cell`, `double_track`, `internal_gap`, `along_edge_offset`, `hidden`
-- `offsets`: shell multiple error and original endpoint offsets
-- `fixes`: logged repairs
-- `qc`: findings with `check`, `severity` (`error`, `warning`, `review`), and `message`
-- `needs_review`: true when any error or review finding remains
-
-The stitcher and AMC should consume this manifest.
+Each module writes `<stem>.manifest.json` with schema `tmo-onboard-manifest/1`. Important fields include the frame, endpoints with relative `z`, original offsets, fixes, QC findings, and `reachability.pairs`.
 
 ## CLI
 
-From the repository root:
-
 ```bash
-python -m onboarding path/to/module.vmf --out onboarding/output --report
-python -m onboarding path/to/modules --out onboarding/output --fix --report
+python -m onboarding --vmf-root /path/to/VMFs/tmodule --fix --report
+python -m onboarding /path/to/module.vmf --out /path/to/VMFs/tmodule_onboarded --fix --report
 ```
-
-`--fix` writes the repaired onboarded copy. Without `--fix`, onboarding still classifies, annotates, and reports.
 
 Python 3.10+ and the standard library only.
 
@@ -106,7 +115,7 @@ Python 3.10+ and the standard library only.
 python -m unittest discover -s onboarding/tests -v
 ```
 
-Fixtures live in `onboarding/tests/fixtures/`.
+The suite builds tiny synthetic VMF text in the test code. It does not load real modules, and the repository contains no VMF files.
 
 ## How to add a QC check
 
@@ -114,25 +123,4 @@ Fixtures live in `onboarding/tests/fixtures/`.
 2. Write a function that accepts `QCContext` and returns a list of `QCFinding`.
 3. Decorate it with `@check("your_check_name")`.
 
-```python
-@check("example_check")
-def check_example(ctx: QCContext) -> list[QCFinding]:
-    if not ctx.endpoints:
-        return [QCFinding("example_check", "review", "no endpoints to inspect")]
-    return []
-```
-
-`run_checks` picks up every decorated function. A problem found in one module should become a check every module must pass.
-
-## Package layout
-
-- `vmf_ast.py` — lossless VMF parser and serializer
-- `placement.py` — transform and name-prefix helpers
-- `inventory.py` — solids, entities, bounds, visgroups
-- `classify.py` — rule-based roles
-- `grid.py` — 4080 frame and cell footprint
-- `stubs.py` — endpoint audit
-- `qc.py` — check registry
-- `fix.py` — safe repairs
-- `annotate.py` — `tmo_*` visgroups
-- `pipeline.py` / `cli.py` — orchestration and command line
+`run_checks` picks up every decorated function.

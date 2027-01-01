@@ -94,8 +94,24 @@ TMO_VISGROUPS = (
     ("tmo_content", "160 160 160"),
 )
 
+MOVER_CLASSNAMES = frozenset({
+    "func_tracktrain",
+    "path_track",
+    "trigger_teleport",
+    "info_teleport_destination",
+    "func_movelinear",
+    "func_trackchange",
+    "func_trackautochange",
+})
+
 CANONICAL_ORIGIN_DOC = (
-    "Onboarded modules are translated so the snapped 4080-unit frame's "
-    "minimum X and minimum Y sit at 0. Z is left unchanged because module "
-    "floors are authored at different elevations."
+    "Onboarded modules are translated so the snapped frame minimum is at "
+    "X = 0, Y = 0 and the bottom of the shell floor is at Z = 0. Endpoint "
+    "heights stay relative to that datum."
+)
+
+GAP_FILLER_TODO = (
+    "TODO: trakpak3_rsg stock straights start at 32 units and no s0008 "
+    "model was confirmed. Set gap_filler_model in settings.local.json or "
+    "TMO_GAP_FILLER_MODEL before 8-unit stub gaps can be filled."
 )

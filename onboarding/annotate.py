@@ -54,6 +54,18 @@ def assign_visgroup(node: VMFNode, visgroup_id: str) -> None:
         editor.kvs.append(("visgroupid", visgroup_id))
 
 
+def ensure_named_visgroup(nodes: list[VMFNode], name: str, color: str) -> str:
+    vg_root = _ensure_visgroups_node(nodes)
+    existing = _existing_visgroup_ids(vg_root)
+    if name.lower() in existing:
+        return existing[name.lower()]
+    vid = str(max_object_id(nodes) + 1)
+    vg_root.children.append(
+        VMFNode(name="visgroup", kvs=[("name", name), ("visgroupid", vid), ("color", color)])
+    )
+    return vid
+
+
 def ensure_tmo_visgroups(nodes: list[VMFNode]) -> dict[str, str]:
     vg_root = _ensure_visgroups_node(nodes)
     existing = _existing_visgroup_ids(vg_root)
@@ -102,7 +114,12 @@ def annotate_module(
         entity = item.ref
         if entity.entity_id in stub_ids:
             label = stub_ids[entity.entity_id]
-            key = f"tmo_stub_{label}" if f"tmo_stub_{label}" in ids else "tmo_content"
+            key = f"tmo_stub_{label}"
+            if key not in ids:
+                ids.update(ensure_tmo_visgroups(nodes))
+                if key not in ids:
+                    vg_ids = ensure_named_visgroup(nodes, key, "220 80 80")
+                    ids[key] = vg_ids
             assign_visgroup(entity.node, ids.get(key, ids["tmo_content"]))
             continue
         if item.role == "env":
@@ -113,6 +130,8 @@ def annotate_module(
             for label, origin in dt_origins.items():
                 if origin and all(abs(a - b) < 0.2 for a, b in zip(entity.origin, origin)):
                     key = f"tmo_dtconn_{label}"
+                    if key not in ids:
+                        ids[key] = ensure_named_visgroup(nodes, key, "180 80 220")
                     assign_visgroup(entity.node, ids.get(key, ids["tmo_content"]))
                     assigned = True
                     break

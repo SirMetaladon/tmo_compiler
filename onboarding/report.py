@@ -40,6 +40,11 @@ def render_module_report(result: dict) -> str:
         )
         for issue in ep.get("issues") or []:
             lines.append(f"  - {issue}")
+    lines.extend(["", "## Reachability", ""])
+    reach = result.get("reachability") or {}
+    lines.append(f"- Overall: {reach.get('status', 'UNKNOWN')}")
+    for pair in reach.get("pairs") or []:
+        lines.append(f"- {pair.get('start')}-{pair.get('end')}: {pair.get('status')}: {pair.get('reason')}")
     lines.extend(["", "## Fixes", ""])
     fixes = result.get("fixes") or []
     if not fixes:

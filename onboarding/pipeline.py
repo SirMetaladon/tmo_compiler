@@ -16,6 +16,7 @@ from .inventory import collect_inventory, module_slug
 from .qc import QCContext, run_checks
 from .report import findings_to_dicts, render_batch_summary, render_module_report, write_text
 from .stubs import audit_endpoints
+from .trackgraph import check_reachability
 from .vmf_ast import parse_vmf_file, write_vmf_file
 
 
@@ -63,8 +64,9 @@ def _frame_dict(frame) -> dict:
 def analyze_nodes(nodes, module_name: str, after_fix: bool = False) -> dict:
     inv = collect_inventory(nodes)
     classification = classify_inventory(inv)
-    frame = derive_frame(classification, sealed_shell=after_fix)
+    frame = derive_frame(classification, sealed_shell=False)
     endpoints = audit_endpoints(classification, frame)
+    reachability = check_reachability(inv, endpoints)
     ctx = QCContext(
         module_name=module_name,
         inventory=inv,
@@ -72,6 +74,7 @@ def analyze_nodes(nodes, module_name: str, after_fix: bool = False) -> dict:
         frame=frame,
         endpoints=endpoints,
         after_fix=after_fix,
+        reachability=reachability,
     )
     findings = run_checks(ctx)
     needs_review = any(f.severity in ("error", "review") for f in findings)
@@ -82,7 +85,13 @@ def analyze_nodes(nodes, module_name: str, after_fix: bool = False) -> dict:
         "endpoints": endpoints,
         "findings": findings,
         "needs_review": needs_review,
+        "reachability": reachability,
     }
+
+
+def _refuse_overwrite(source_path: Path, onboarded_path: Path) -> None:
+    if source_path.resolve() == onboarded_path.resolve():
+        raise ValueError(f"refusing to overwrite input VMF: {source_path}")
 
 
 def onboard_vmf(
@@ -90,9 +99,13 @@ def onboard_vmf(
     out_dir: str | Path,
     apply_fix: bool = False,
     write_report: bool = True,
+    gap_filler_model: str = "",
+    relative_dir: str | Path | None = None,
 ) -> dict:
     source_path = Path(source)
     out_path = Path(out_dir)
+    if relative_dir:
+        out_path = out_path / relative_dir
     out_path.mkdir(parents=True, exist_ok=True)
     module_name = source_path.stem
     nodes = parse_vmf_file(source_path)
@@ -110,6 +123,7 @@ def onboard_vmf(
             working_analysis["frame"],
             working_analysis["endpoints"],
             module_name,
+            gap_filler_model=gap_filler_model,
         )
         # Re-collect after mutation so annotation sees the repaired tree.
         repaired = analyze_nodes(working, module_name, after_fix=True)
@@ -120,10 +134,11 @@ def onboard_vmf(
         annotate_module(working, original["classification"], original["endpoints"])
         final = analyze_nodes(working, module_name, after_fix=False)
 
-    onboarded_name = f"{module_slug(module_name)}.onboarded.vmf"
-    manifest_name = f"{module_slug(module_name)}.manifest.json"
-    report_name = f"{module_slug(module_name)}.report.md"
+    onboarded_name = f"{module_name}_onboarded.vmf"
+    manifest_name = f"{module_name}.manifest.json"
+    report_name = f"{module_name}.report.md"
     onboarded_path = out_path / onboarded_name
+    _refuse_overwrite(source_path, onboarded_path)
     write_vmf_file(onboarded_path, working)
 
     # Re-parse the written file so QC reflects what downstream tools will read.
@@ -139,7 +154,7 @@ def onboard_vmf(
         "source": str(source_path),
         "onboarded_vmf": str(onboarded_path),
         "fixes_applied": apply_fix,
-        "canonical_origin": "min_corner_xy_0",
+        "canonical_origin": "frame_min_xy_0_floor_z_0",
         "cell_size": 4080,
         "frame": _frame_dict(written_analysis["frame"]),
         "original_frame": _frame_dict(original["frame"]),
@@ -161,6 +176,18 @@ def onboard_vmf(
         "qc": findings_to_dicts(written_analysis["findings"]),
         "original_qc": findings_to_dicts(original["findings"]),
         "needs_review": written_analysis["needs_review"],
+        "reachability": {
+            "status": written_analysis["reachability"].status,
+            "pairs": [
+                {
+                    "start": pair.start,
+                    "end": pair.end,
+                    "status": pair.status,
+                    "reason": pair.reason,
+                }
+                for pair in written_analysis["reachability"].pairs
+            ],
+        },
     }
 
     manifest_path = out_path / manifest_name
@@ -174,21 +201,35 @@ def onboard_vmf(
     return result
 
 
+def _vmf_files(source_path: Path) -> list[Path]:
+    if source_path.is_dir():
+        return sorted(path for path in source_path.rglob("*.vmf") if path.is_file())
+    return [source_path]
+
+
 def onboard_path(
     source: str | Path,
     out_dir: str | Path,
     apply_fix: bool = False,
     write_report: bool = True,
+    gap_filler_model: str = "",
 ) -> list[dict]:
     source_path = Path(source)
-    if source_path.is_dir():
-        files = sorted(source_path.glob("*.vmf"))
-    else:
-        files = [source_path]
-    results = [
-        onboard_vmf(path, out_dir, apply_fix=apply_fix, write_report=write_report)
-        for path in files
-    ]
+    files = _vmf_files(source_path)
+    root = source_path if source_path.is_dir() else source_path.parent
+    results = []
+    for path in files:
+        relative = path.parent.relative_to(root) if source_path.is_dir() else None
+        results.append(
+            onboard_vmf(
+                path,
+                out_dir,
+                apply_fix=apply_fix,
+                write_report=write_report,
+                gap_filler_model=gap_filler_model,
+                relative_dir=relative,
+            )
+        )
     if write_report and results:
         summary = render_batch_summary(results)
         write_text(Path(out_dir) / "batch_summary.md", summary)

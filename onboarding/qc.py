@@ -22,6 +22,7 @@ from .constants import (
 from .grid import ModuleFrame
 from .inventory import Inventory, bbox_size, module_slug
 from .stubs import EndpointAudit
+from .trackgraph import check_reachability
 
 CheckFn = Callable[["QCContext"], list["QCFinding"]]
 CHECKS: list[tuple[str, CheckFn]] = []
@@ -43,6 +44,7 @@ class QCContext:
     frame: ModuleFrame
     endpoints: list[EndpointAudit]
     after_fix: bool = False
+    reachability: object | None = None
 
 
 def check(name: str) -> Callable[[CheckFn], CheckFn]:
@@ -157,12 +159,17 @@ def check_content_above_ceiling(ctx: QCContext) -> list[QCFinding]:
             continue
         overflow = entity.bbox[5] - top
         if overflow > 1.0:
+            role = next(
+                (item.role for item in ctx.classification.entities if item.ref.entity_id == entity.entity_id),
+                "content",
+            )
+            severity = "info" if role == "mover" else "review"
             findings.append(
                 QCFinding(
                     "content_above_ceiling",
-                    "review",
+                    severity,
                     f"{entity.classname} id {entity.entity_id} extends {overflow:.1f}u above the ceiling",
-                    {"entity_id": entity.entity_id, "overflow": overflow},
+                    {"entity_id": entity.entity_id, "overflow": overflow, "role": role},
                 )
             )
     return findings
@@ -205,6 +212,20 @@ def check_scenery_outside(ctx: QCContext) -> list[QCFinding]:
             continue
         overflow = max(x0 - origin[0], y0 - origin[1], origin[0] - x1, origin[1] - y1, 0.0)
         if overflow > OUTSIDE_TOL:
+            role = next(
+                (item.role for item in ctx.classification.entities if item.ref.entity_id == entity.entity_id),
+                "content",
+            )
+            if role == "mover":
+                findings.append(
+                    QCFinding(
+                        "scenery_outside_box",
+                        "info",
+                        f"intentional mover {entity.classname} id {entity.entity_id} origin is {overflow:.1f}u outside the cell frame",
+                        {"entity_id": entity.entity_id, "overflow": overflow, "role": role},
+                    )
+                )
+                continue
             findings.append(
                 QCFinding(
                     "scenery_outside_box",
@@ -235,7 +256,7 @@ def check_temporary_blocks(ctx: QCContext) -> list[QCFinding]:
             findings.append(
                 QCFinding(
                     "temporary_blocks",
-                    "error",
+                    "review",
                     f"temporary extension block id {item.ref.solid_id} sticks {overflow:.1f}u outside the cell",
                     {"solid_id": item.ref.solid_id, "overflow": overflow, "size": [dx, dy, dz]},
                 )
@@ -247,14 +268,6 @@ def check_temporary_blocks(ctx: QCContext) -> list[QCFinding]:
 def check_endpoints_present(ctx: QCContext) -> list[QCFinding]:
     if not ctx.endpoints:
         return [QCFinding("endpoints_present", "error", "no mainline end stubs classified")]
-    if len(ctx.endpoints) > 2:
-        return [
-            QCFinding(
-                "endpoints_present",
-                "review",
-                f"{len(ctx.endpoints)} end stubs classified; a through module usually has two",
-            )
-        ]
     return []
 
 
@@ -454,3 +467,43 @@ def check_unclassified_boundary(ctx: QCContext) -> list[QCFinding]:
 def check_double_track(ctx: QCContext) -> list[QCFinding]:
     # Informational: presence is recorded on the endpoint, not a failure.
     return []
+
+
+@check("end_reachability")
+def check_end_reachability(ctx: QCContext) -> list[QCFinding]:
+    report = ctx.reachability or check_reachability(ctx.inventory, ctx.endpoints)
+    findings = []
+    for pair in report.pairs:
+        if pair.status == "PASS":
+            severity = "info"
+        elif pair.status == "N/A":
+            severity = "info"
+        elif pair.status == "UNKNOWN":
+            severity = "review"
+        else:
+            severity = "error"
+        findings.append(
+            QCFinding(
+                "end_reachability",
+                severity,
+                f"{pair.start}-{pair.end}: {pair.status}: {pair.reason}",
+                {"start": pair.start, "end": pair.end, "status": pair.status},
+            )
+        )
+    return findings
+
+
+@check("intentional_movers")
+def check_intentional_movers(ctx: QCContext) -> list[QCFinding]:
+    movers = ctx.classification.entities_with_role("mover")
+    if not movers:
+        return []
+    names = sorted({item.ref.classname for item in movers})
+    return [
+        QCFinding(
+            "intentional_movers",
+            "info",
+            f"kept {len(movers)} moving, teleport, or path entities: {', '.join(names)}",
+            {"count": len(movers), "classnames": names},
+        )
+    ]

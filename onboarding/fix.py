@@ -2,16 +2,18 @@
 
 TMO Project onboarding. Author: Metaladon.
 
-Track gaps and off-center endpoints are reported, not auto-moved. Moving
-running rail without a human review can break a module's authored alignment.
+Off-center endpoints and gaps larger than 8 units stay flagged. Exact
+8-unit stub gaps can be filled when a filler model is configured. Geometry
+outside the box is reported and left in place.
 """
 
 from __future__ import annotations
 
-from .classify import Classification, has_sky
-from .constants import CANONICAL_ORIGIN_DOC, TEMP_OUTSIDE
+from .classify import Classification
+from .constants import CANONICAL_ORIGIN_DOC
+from .gapfill import fill_eight_unit_gaps
 from .grid import ModuleFrame
-from .inventory import Inventory, bbox_size, module_slug
+from .inventory import Inventory, module_slug
 from .placement import (
     KNOWN_NAME_REF_KEYS,
     NEVER_NAME_REF_KEYS,
@@ -117,6 +119,7 @@ def apply_fixes(
     frame: ModuleFrame,
     endpoints: list[EndpointAudit],
     module_name: str,
+    gap_filler_model: str = "",
 ) -> list[str]:
     log: list[str] = []
     if frame.frame_bbox is None or frame.snapped_min is None:
@@ -128,35 +131,6 @@ def apply_fixes(
         if item.role.startswith("shell") and item.ref.hidden and item.ref.owner == "world":
             if unhide_world_solid(inv, item.ref.node, item.ref.container):
                 log.append(f"unhid shell solid id {item.ref.solid_id} ({item.role})")
-
-    # Hide skybox extras that stick outside the snapped 4080 frame.
-    for item in classification.solids:
-        if not item.ref.bbox or not has_sky(item.ref.materials):
-            continue
-        overflow = _overflow_xy(item.ref.bbox, frame.frame_bbox)
-        if overflow > 0.5:
-            if hide_world_solid(inv, item.ref.node):
-                log.append(
-                    f"hid shell extra solid id {item.ref.solid_id} "
-                    f"({overflow:.3f}u outside the snapped frame)"
-                )
-
-    # Remove temporary extension blocks outside the cell.
-    for item in classification.solids:
-        if item.ref.owner != "world" or item.ref.bbox is None:
-            continue
-        if item.role.startswith("shell"):
-            continue
-        overflow = _overflow_xy(item.ref.bbox, frame.frame_bbox)
-        dx, dy, _ = bbox_size(item.ref.bbox)
-        measure = any("dev_measure" in mat for mat in item.ref.materials)
-        temporary = item.role == "temp_candidate" or measure
-        if temporary and overflow >= TEMP_OUTSIDE and (max(dx, dy) >= 512.0 or measure):
-            if remove_world_solid(inv, item.ref.node, item.ref.container):
-                log.append(
-                    f"removed temporary block solid id {item.ref.solid_id} "
-                    f"({overflow:.3f}u outside, size {dx:.1f}x{dy:.1f})"
-                )
 
     stub_ids = {ep.entity_id for ep in endpoints}
     for item in classification.entities:
@@ -174,13 +148,24 @@ def apply_fixes(
     if renamed:
         log.append(f"prefixed {renamed} generic entity names with {prefix}")
 
+    log.extend(fill_eight_unit_gaps(nodes, endpoints, gap_filler_model))
+
+    floor_z = 0.0
+    if frame.floor_bbox:
+        floor_z = frame.floor_bbox[2]
+    elif frame.shell_bbox:
+        floor_z = frame.shell_bbox[2]
     dx = -frame.snapped_min[0]
     dy = -frame.snapped_min[1]
-    if abs(dx) > 1e-6 or abs(dy) > 1e-6:
-        translate_nodes_inplace(nodes, dx, dy, 0.0)
-        log.append(f"translated module by ({dx:.3f}, {dy:.3f}, 0) so the frame min corner is at 0,0")
+    dz = -floor_z
+    if abs(dx) > 1e-6 or abs(dy) > 1e-6 or abs(dz) > 1e-6:
+        translate_nodes_inplace(nodes, dx, dy, dz)
+        log.append(
+            f"translated module by ({dx:.3f}, {dy:.3f}, {dz:.3f}) so the frame min is at 0,0 "
+            "and the shell floor bottom is at Z = 0"
+        )
     else:
-        log.append("module frame min corner already at 0,0; no translation applied")
+        log.append("module already sits on the canonical origin; no translation applied")
     log.append(CANONICAL_ORIGIN_DOC)
     return log
 

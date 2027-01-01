@@ -1,11 +1,13 @@
-"""Onboarding tests against real TMO module fixtures.
+"""Small synthetic tests for TMO onboarding.
 
 TMO Project. Author: Metaladon.
+
+These tests build tiny VMF text in memory. They do not load real modules.
 """
 
 from __future__ import annotations
 
-import json
+import os
 import sys
 import tempfile
 import unittest
@@ -15,121 +17,203 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from onboarding.cli import main
 from onboarding.pipeline import analyze_nodes, onboard_vmf
-from onboarding.vmf_ast import parse_vmf_file
-
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
-DESERT = FIXTURES / "tmodule_metaladon_desertbus.vmf"
-GOLD = FIXTURES / "tmodule_metaladon_goldstone.vmf"
-PFH = FIXTURES / "tmodule_spdaylight_pfh.vmf"
-NEWBURG = FIXTURES / "tmodule_metaladon_newburg_II.vmf"
-ALPINE = FIXTURES / "tmodule_metaladon_alpineclimb_II.vmf"
-PLATTE = FIXTURES / "tmodule_metaladon_platteharbor_rehash.vmf"
+from onboarding.settings import MISSING_ROOT_MESSAGE, get
+from onboarding.vmf_ast import parse_vmf
 
 
-def analyze(path: Path) -> dict:
-    return analyze_nodes(parse_vmf_file(path), path.stem, after_fix=False)
+def _side(sid: int, plane: str, material: str) -> str:
+    return (
+        "side\n{\n"
+        f'\t"id" "{sid}"\n'
+        f'\t"plane" "{plane}"\n'
+        f'\t"material" "{material}"\n'
+        '\t"uaxis" "[1 0 0 0] 0.25"\n'
+        '\t"vaxis" "[0 -1 0 0] 0.25"\n'
+        '\t"rotation" "0"\n'
+        '\t"lightmapscale" "16"\n'
+        '\t"smoothing_groups" "0"\n'
+        "}\n"
+    )
 
 
-def qc_messages(analysis: dict, check: str) -> list[str]:
-    return [f.message for f in analysis["findings"] if f.check == check]
+def _box(solid_id: int, x0, y0, z0, x1, y1, z1, material: str) -> str:
+    planes = [
+        f"({x0} {y1} {z1}) ({x1} {y1} {z1}) ({x1} {y0} {z1})",
+        f"({x0} {y0} {z0}) ({x1} {y0} {z0}) ({x1} {y1} {z0})",
+        f"({x0} {y1} {z1}) ({x0} {y0} {z1}) ({x0} {y0} {z0})",
+        f"({x1} {y1} {z0}) ({x1} {y0} {z0}) ({x1} {y0} {z1})",
+        f"({x1} {y1} {z1}) ({x0} {y1} {z1}) ({x0} {y1} {z0})",
+        f"({x0} {y0} {z1}) ({x1} {y0} {z1}) ({x1} {y0} {z0})",
+    ]
+    sides = "".join(_side(solid_id * 10 + i, plane, material) for i, plane in enumerate(planes, start=1))
+    return f"solid\n{{\n\t\"id\" \"{solid_id}\"\n{sides}}}\n"
 
 
-class FixtureFactTests(unittest.TestCase):
-    def test_desertbus_shell_4084_and_endpoint_16_off(self) -> None:
-        analysis = analyze(DESERT)
-        shell = analysis["frame"].shell_size
-        self.assertIsNotNone(shell)
-        self.assertAlmostEqual(shell[1], 4084.0, places=2)
-        offsets = [ep.along_edge_offset for ep in analysis["endpoints"]]
-        self.assertTrue(any(off is not None and abs(off - 16.0) < 0.1 for off in offsets))
-        self.assertTrue(any("4084" in msg for msg in qc_messages(analysis, "shell_multiple_of_4080")))
-        self.assertTrue(any("16.000u off the cell-edge center" in msg for msg in qc_messages(analysis, "endpoint_centered")))
-
-    def test_goldstone_hidden_ceiling_and_8u_gaps(self) -> None:
-        analysis = analyze(GOLD)
-        self.assertTrue(qc_messages(analysis, "visible_ceiling_coverage"))
-        gaps = [ep.internal_gap for ep in analysis["endpoints"]]
-        self.assertEqual(len(gaps), 2)
-        for gap in gaps:
-            self.assertIsNotNone(gap)
-            self.assertAlmostEqual(gap, 8.0, places=2)
-
-    def test_pfh_temp_blocks_and_double_track(self) -> None:
-        analysis = analyze(PFH)
-        temp = qc_messages(analysis, "temporary_blocks")
-        self.assertGreaterEqual(len(temp), 2)
-        self.assertTrue(all("1048" in msg for msg in temp))
-        self.assertEqual(len(analysis["endpoints"]), 2)
-        self.assertTrue(all(ep.double_track for ep in analysis["endpoints"]))
-
-    def test_newburg_two_endpoints_in_endstubs(self) -> None:
-        analysis = analyze(NEWBURG)
-        self.assertEqual(len(analysis["endpoints"]), 2)
-        for ep in analysis["endpoints"]:
-            self.assertIn("endstubs", [v.lower() for v in ep.visgroups])
-            self.assertEqual(ep.source, "visgroup")
-
-    def test_alpine_shell_oversize_and_hidden_stubs(self) -> None:
-        analysis = analyze(ALPINE)
-        shell = analysis["frame"].shell_size
-        self.assertAlmostEqual(shell[0], 4096.0, places=2)
-        self.assertAlmostEqual(shell[1], 8176.0, places=2)
-        self.assertTrue(all(ep.hidden for ep in analysis["endpoints"]))
-        south = next(ep for ep in analysis["endpoints"] if ep.side == "S")
-        self.assertIsNotNone(south.internal_gap)
-        self.assertGreaterEqual(south.internal_gap, 80.0)
+def _entity(eid: int, classname: str, origin: str, extra: str = "") -> str:
+    return (
+        "entity\n{\n"
+        f'\t"id" "{eid}"\n'
+        f'\t"classname" "{classname}"\n'
+        f'\t"origin" "{origin}"\n'
+        f"{extra}"
+        '\teditor\n\t{\n\t\t"visgroupshown" "1"\n\t\t"visgroupautoshown" "1"\n\t}\n'
+        "}\n"
+    )
 
 
-class FixRoundTripTests(unittest.TestCase):
-    def _onboard(self, path: Path) -> tuple[dict, dict]:
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        result = onboard_vmf(path, tmp.name, apply_fix=True, write_report=True)
-        written = analyze_nodes(parse_vmf_file(result["onboarded_vmf"]), path.stem, after_fix=True)
-        return result, written
+def synthetic_module(*, gap: float = 0.0, second_end: bool = True, mover: bool = False) -> str:
+    """One 4080 cell centered on the origin, floor bottom at Z = 48."""
+    solids = [
+        _box(1, -2040, -2040, 48, 2040, 2040, 64, "tools/toolsnodraw"),
+        _box(2, -2040, -2040, 1888, 2040, 2040, 1904, "tools/toolsskybox"),
+        _box(3, -2040, -2040, 64, -2024, 2040, 1888, "tools/toolsskybox"),
+        _box(4, 2024, -2040, 64, 2040, 2040, 1888, "tools/toolsskybox"),
+        _box(5, -2040, -2040, 64, 2040, -2024, 1888, "tools/toolsskybox"),
+        _box(6, -2040, 2024, 64, 2040, 2040, 1888, "tools/toolsskybox"),
+    ]
+    # West stub: yaw 180, origin 32u outside the west face. Inner end at x=-2008.
+    # East stub similarly. A straight fills the middle, leaving `gap` at the west end.
+    west_inner = -2008.0
+    east_inner = 2008.0
+    track_origin = west_inner + gap
+    track_length = int(east_inner - track_origin) if second_end else 1024
+    entities = [
+        _entity(
+            10,
+            "prop_static",
+            "-2072 0 80",
+            '\t"model" "models/trakpak3_rsg/straights/s0064_0fw_0pg_+0064x00000x0000.mdl"\n'
+            '\t"angles" "0 180 0"\n',
+        ),
+        _entity(
+            11,
+            "prop_static",
+            f"{track_origin} 0 80",
+            f'\t"model" "models/trakpak3_rsg/straights/s{track_length:04d}_0fw_0pg_+{track_length:04d}x00000x0000.mdl"\n'
+            '\t"angles" "0 0 0"\n',
+        ),
+    ]
+    if second_end:
+        entities.append(
+            _entity(
+                12,
+                "prop_static",
+                "2072 0 80",
+                '\t"model" "models/trakpak3_rsg/straights/s0064_0fw_0pg_+0064x00000x0000.mdl"\n'
+                '\t"angles" "0 0 0"\n',
+            )
+        )
+    if mover:
+        entities.append(
+            _entity(
+                20,
+                "func_tracktrain",
+                "0 0 2000",
+                '\t"targetname" "sky_car"\n',
+            )
+        )
+        entities.append(
+            _entity(
+                21,
+                "prop_dynamic",
+                "0 0 2000",
+                '\t"parentname" "sky_car"\n'
+                '\t"model" "models/props_vehicles/van.mdl"\n',
+            )
+        )
+    return (
+        "versioninfo\n{\n\t\"editorversion\" \"400\"\n\t\"formatversion\" \"100\"\n}\n"
+        "visgroups\n{\n}\n"
+        "world\n{\n\t\"id\" \"1\"\n\t\"classname\" \"worldspawn\"\n"
+        + "".join(solids)
+        + "}\n"
+        + "".join(entities)
+    )
 
-    def test_desertbus_fix_seals_shell_but_keeps_center_offset_flagged(self) -> None:
-        result, written = self._onboard(DESERT)
-        self.assertAlmostEqual(written["frame"].shell_size[1], 4080.0, places=2)
-        self.assertFalse(any(f.check == "shell_multiple_of_4080" for f in written["findings"]))
-        self.assertTrue(any(ep.along_edge_offset == 16.0 for ep in written["endpoints"]))
-        self.assertTrue(all(not ep.hidden for ep in written["endpoints"]))
-        self.assertTrue(result["needs_review"])
 
-    def test_goldstone_fix_unhides_ceiling_and_stubs(self) -> None:
-        _, written = self._onboard(GOLD)
-        self.assertFalse(any(f.check == "visible_ceiling_coverage" for f in written["findings"]))
-        self.assertTrue(all(not ep.hidden for ep in written["endpoints"]))
-        self.assertTrue(all(ep.internal_gap == 8.0 for ep in written["endpoints"]))
-        self.assertAlmostEqual(written["frame"].shell_size[0], 12240.0, places=2)
-        self.assertAlmostEqual(written["frame"].shell_size[1], 16320.0, places=2)
+class SettingsTests(unittest.TestCase):
+    def test_missing_root_fails_clearly(self) -> None:
+        env = os.environ.pop("TMO_VMF_ROOT", None)
+        try:
+            self.assertEqual(get("vmf_root"), "")
+            code = main([])
+            self.assertEqual(code, 2)
+        finally:
+            if env is not None:
+                os.environ["TMO_VMF_ROOT"] = env
+        self.assertIn("TMO_VMF_ROOT", MISSING_ROOT_MESSAGE)
 
-    def test_pfh_fix_removes_temp_blocks(self) -> None:
-        result, written = self._onboard(PFH)
-        self.assertFalse(any(f.check == "temporary_blocks" for f in written["findings"]))
-        self.assertTrue(all(ep.double_track for ep in written["endpoints"]))
-        manifest = json.loads(Path(result["manifest"]).read_text(encoding="utf-8"))
-        self.assertTrue(any("removed temporary block" in fix for fix in manifest["fixes"]))
-        nodes = parse_vmf_file(result["onboarded_vmf"])
-        names = []
-        def walk(ns):
-            for n in ns:
-                if n.name.lower() == "visgroup":
-                    names.append(n.get("name"))
-                walk(n.children)
-        for n in nodes:
-            if n.name.lower() == "visgroups":
-                walk(n.children)
-        for required in ("tmo_shell", "tmo_stub_A", "tmo_stub_B", "tmo_temp", "tmo_env", "tmo_content"):
-            self.assertIn(required, names)
 
-    def test_newburg_fix_keeps_endstub_endpoints(self) -> None:
-        _, written = self._onboard(NEWBURG)
-        self.assertEqual(len(written["endpoints"]), 2)
-        self.assertTrue(all(not ep.hidden for ep in written["endpoints"]))
-        self.assertAlmostEqual(written["frame"].snapped_min[0], 0.0, places=2)
-        self.assertAlmostEqual(written["frame"].snapped_min[1], 0.0, places=2)
+class SyntheticModuleTests(unittest.TestCase):
+    def test_fix_sets_floor_datum_and_keeps_relative_endpoint_z(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "cell.vmf"
+            source.write_text(synthetic_module(), encoding="utf-8")
+            out = Path(tmp) / "out"
+            result = onboard_vmf(source, out, apply_fix=True, write_report=False)
+            written = analyze_nodes(parse_vmf(Path(result["onboarded_vmf"]).read_text(encoding="utf-8")), "cell", True)
+            self.assertAlmostEqual(written["frame"].snapped_min[0], 0.0, places=2)
+            self.assertAlmostEqual(written["frame"].snapped_min[1], 0.0, places=2)
+            self.assertAlmostEqual(written["frame"].floor_bbox[2], 0.0, places=2)
+            heights = sorted(ep.midpoint[2] for ep in written["endpoints"])
+            self.assertEqual(heights, [32.0, 32.0])
+            self.assertTrue(Path(result["onboarded_vmf"]).name.endswith("_onboarded.vmf"))
+            self.assertTrue(source.exists())
+
+    def test_eight_unit_gap_fills_only_when_model_is_configured(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "gap.vmf"
+            source.write_text(synthetic_module(gap=8.0), encoding="utf-8")
+            bare = onboard_vmf(source, Path(tmp) / "bare", apply_fix=True, write_report=False)
+            self.assertTrue(any("TODO" in fix and "8" in fix for fix in bare["fixes"]))
+            filled = onboard_vmf(
+                source,
+                Path(tmp) / "filled",
+                apply_fix=True,
+                write_report=False,
+                gap_filler_model="models/trakpak3_rsg/straights/s0008_0fw_0pg_+0008x00000x0000.mdl",
+            )
+            self.assertTrue(any("filled" in fix for fix in filled["fixes"]))
+            written = analyze_nodes(
+                parse_vmf(Path(filled["onboarded_vmf"]).read_text(encoding="utf-8")),
+                "gap",
+                True,
+            )
+            west = min(written["endpoints"], key=lambda ep: ep.midpoint[0])
+            self.assertIsNotNone(west.internal_gap)
+            self.assertLessEqual(west.internal_gap, 1.0)
+
+    def test_large_gap_is_not_filled(self) -> None:
+        analysis = analyze_nodes(parse_vmf(synthetic_module(gap=80.0)), "gap", False)
+        self.assertTrue(any(ep.internal_gap == 80.0 for ep in analysis["endpoints"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "wide.vmf"
+            source.write_text(synthetic_module(gap=80.0), encoding="utf-8")
+            result = onboard_vmf(
+                source,
+                Path(tmp) / "out",
+                apply_fix=True,
+                write_report=False,
+                gap_filler_model="models/example/s0008.mdl",
+            )
+            self.assertFalse(any(fix.startswith("filled") for fix in result["fixes"]))
+            self.assertTrue(any(f["check"] == "endpoint_gap" for f in result["qc"]))
+
+    def test_reachability_and_single_end(self) -> None:
+        two = analyze_nodes(parse_vmf(synthetic_module()), "cell", False)
+        self.assertEqual(two["reachability"].status, "PASS")
+        one = analyze_nodes(parse_vmf(synthetic_module(second_end=False)), "staging", False)
+        self.assertEqual(one["reachability"].status, "N/A")
+
+    def test_movers_are_informational(self) -> None:
+        analysis = analyze_nodes(parse_vmf(synthetic_module(mover=True)), "cell", False)
+        mover_findings = [f for f in analysis["findings"] if f.check in ("intentional_movers", "content_above_ceiling")]
+        self.assertTrue(any(f.check == "intentional_movers" and f.severity == "info" for f in mover_findings))
+        above = [f for f in analysis["findings"] if f.check == "content_above_ceiling"]
+        self.assertTrue(above)
+        self.assertTrue(all(f.severity == "info" for f in above))
 
 
 if __name__ == "__main__":

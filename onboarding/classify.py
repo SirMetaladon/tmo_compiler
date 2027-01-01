@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from .constants import (
     END_VISGROUP_NAMES,
     ENV_CLASSNAMES,
+    MOVER_CLASSNAMES,
     NODRAW_MATERIAL,
     SKY_MATERIAL,
     SLAB_MIN_XY,
@@ -130,6 +131,8 @@ def classify_solid(solid: SolidRef) -> tuple[str, str]:
 
 def classify_entity(entity: EntityRef) -> tuple[str, str]:
     model = entity.model.lower()
+    if entity.classname in MOVER_CLASSNAMES:
+        return "mover", f"intentional moving or path entity {entity.classname}"
     if entity.classname in ENV_CLASSNAMES or entity.classname.startswith("env_"):
         return "env", f"environment entity {entity.classname}"
     if STUB_MODEL_TOKEN in model:
@@ -148,7 +151,15 @@ def classify_inventory(inv: Inventory) -> Classification:
     for solid in inv.solids:
         role, reason = classify_solid(solid)
         result.solids.append(ClassifiedSolid(solid, role, reason))
+    mover_names = {
+        entity.targetname
+        for entity in inv.entities
+        if entity.classname in MOVER_CLASSNAMES and entity.targetname
+    }
     for entity in inv.entities:
         role, reason = classify_entity(entity)
+        parent = entity.node.get("parentname")
+        if role == "content" and parent and parent in mover_names:
+            role, reason = "mover", f"prop parented to moving entity {parent}"
         result.entities.append(ClassifiedEntity(entity, role, reason))
     return result
