@@ -4,3 +4,5 @@ __pycache__/
 *.vmx
 onboarding/settings.local.json
 onboarding/output/
+assembly/settings.local.json
+assembly/output/
