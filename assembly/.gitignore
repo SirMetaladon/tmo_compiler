@@ -1,0 +1,7 @@
+settings.local.json
+output/
+__pycache__/
+*.pyc
+*.vmf
+*.vmx
+.pytest_cache/
